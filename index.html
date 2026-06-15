@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>インボイス2割特例 終了後シミュレーター|消費税負担額を比較計算</title>
+  <meta name="description" content="2026年に終了するインボイス2割特例。終了後に消費税の納税額がいくら増えるのか、簡易課税・本則課税と比較してシミュレーションできます。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>インボイス2割特例 終了後シミュレーター</h1>
+      <p class="lead">2割特例が終わったら、消費税はいくら増える?簡易課税・本則課税と比較してすぐに分かります。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calculator">
+      <h2>消費税額シミュレーション</h2>
+
+      <div class="form-group">
+        <label for="sales">課税売上高(税込・年間)</label>
+        <input type="number" id="sales" placeholder="例: 6000000" min="0">
+        <p class="hint">1年間の売上合計(消費税を含む金額)を入力してください。</p>
+      </div>
+
+      <div class="form-group">
+        <label for="jobHelper">自分の事業区分が分からない方はこちら <span class="optional">任意</span></label>
+        <select id="jobHelper">
+          <option value="">職業・業態の例から選ぶ</option>
+          <option value="0.5">キャバ嬢・ホステス・キャスト</option>
+          <option value="0.5">ライバー・配信者(投げ銭・配信収入)</option>
+          <option value="0.5">エンジニア・デザイナー・ライター(業務委託)</option>
+          <option value="0.5">コンサルタント・士業</option>
+          <option value="0.5">理美容師(美容師・理容師・ネイリスト等)</option>
+          <option value="0.5">運送業・ドライバー(軽貨物等)</option>
+          <option value="0.4">不動産賃貸業(アパート・マンション等の貸主)</option>
+          <option value="0.6">飲食店経営(お店での飲食提供)</option>
+          <option value="0.8">ネットショップ・せどり・転売(仕入れて販売)</option>
+          <option value="0.7">建設業・職人(一人親方など)</option>
+          <option value="0.7">製造業(自分で製造・加工して販売)</option>
+          <option value="0.9">卸売業(仕入れた商品をそのまま事業者に販売)</option>
+        </select>
+        <p class="hint">選択すると、下の「事業区分」が自動的に設定されます。当てはまるものがない場合は下の項目から直接選んでください。</p>
+      </div>
+
+      <div class="form-group">
+        <label for="businessType">事業区分(簡易課税の業種)</label>
+        <select id="businessType">
+          <option value="0.9">第一種事業(卸売業) - みなし仕入率90%</option>
+          <option value="0.8">第二種事業(小売業) - みなし仕入率80%</option>
+          <option value="0.7">第三種事業(製造業・建設業・農林水産業等) - みなし仕入率70%</option>
+          <option value="0.6">第四種事業(飲食店業等・その他) - みなし仕入率60%</option>
+          <option value="0.5" selected>第五種事業(サービス業・運輸通信業・金融業等) - みなし仕入率50%</option>
+          <option value="0.4">第六種事業(不動産業) - みなし仕入率40%</option>
+        </select>
+        <p class="hint">自分の業種がどの区分か分からない場合は、国税庁サイトでご確認ください。</p>
+      </div>
+
+      <div class="form-group">
+        <label for="purchases">課税仕入高(税込・年間) <span class="optional">任意</span></label>
+        <input type="number" id="purchases" placeholder="例: 1500000" min="0">
+        <p class="hint">本則課税(原則課税)との比較を見たい場合は、年間の仕入・経費(税込)を入力してください。</p>
+      </div>
+
+      <button type="button" id="calcBtn" class="calc-btn">計算する</button>
+
+      <div id="result" class="result hidden">
+        <h3>計算結果(概算)</h3>
+        <table class="result-table">
+          <tbody>
+            <tr class="highlight-now">
+              <th>2割特例(現在)</th>
+              <td id="resUnder20">-</td>
+            </tr>
+            <tr>
+              <th>簡易課税(特例終了後)</th>
+              <td id="resSimplified">-</td>
+            </tr>
+            <tr id="rowStandard">
+              <th>本則課税(原則課税)</th>
+              <td id="resStandard">-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="diff-box" id="diffBox">
+          <p id="diffText"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explanation">
+      <h2>インボイス2割特例とは</h2>
+      <p>
+        インボイス制度の開始にあわせて、これまで消費税の納税義務がなかった事業者(免税事業者)が
+        新たに課税事業者になった場合の負担を軽減するために設けられた特例措置です。
+        売上に係る消費税額の<strong>2割</strong>を納税額とすればよいという、非常にシンプルで負担の軽い計算方法です。
+      </p>
+
+      <h2>いつまで使えるのか</h2>
+      <p>
+        2割特例は、<strong>2026年9月30日までの日の属する課税期間</strong>まで適用が可能とされています。
+        個人事業者であれば2026年分、法人であれば決算期によって対象期間が異なるため、
+        ご自身の課税期間がいつまで対象になるかは必ず国税庁の情報や税理士に確認してください。
+      </p>
+
+      <h2>特例終了後はどうなるのか</h2>
+      <p>
+        2割特例の適用が終了すると、消費税の計算方法は次のいずれかを選ぶことになります。
+      </p>
+      <ul>
+        <li><strong>簡易課税制度</strong>: 業種ごとに決められた「みなし仕入率」を使って簡易的に計算する方法。事前に届出が必要です。</li>
+        <li><strong>本則課税(原則課税)</strong>: 実際の売上と仕入・経費にかかった消費税の差額を計算する方法。経理の手間は増えますが、仕入や経費が多い事業者は納税額が少なくなる場合があります。</li>
+      </ul>
+      <p>
+        どちらが有利になるかは、業種・売上規模・仕入や経費の割合によって変わります。
+        このシミュレーターで概算を確認し、実際の届出や選択は税理士にご相談ください。
+      </p>
+
+      <h2>このツールの使い方</h2>
+      <p>
+        年間の課税売上高(税込)と、ご自身の業種区分を入力するだけで、
+        「2割特例」と「簡易課税」の納税額を比較できます。
+        さらに年間の課税仕入高(税込)を入力すると、「本則課税」での納税額も表示され、3つの方式を一度に比較できます。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">
+        本ツールの計算結果はあくまで概算であり、実際の納税額とは異なる場合があります。
+        消費税率は標準税率10%として計算しています。実際の制度適用・税額の確定にあたっては、
+        必ず最寄りの税務署または税理士にご確認ください。本ツールの計算結果に基づくいかなる損害についても、
+        当サイトは責任を負いません。
+      </p>
+      <p class="footer-links">
+        <a href="index.html">トップページ</a> |
+        <a href="about.html">運営者情報・お問い合わせ</a> |
+        <a href="privacy.html">プライバシーポリシー</a>
+      </p>
+      <p class="copyright">&copy; 2026 インボイス2割特例 終了後シミュレーター</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
